@@ -1,0 +1,24 @@
+UNIQUE_FABRICATIONS/
+├── app.py
+├── config.py
+├── database.py
+├── requirements.txt
+├── Procfile
+├── .env.example
+├── .gitignore
+├── README.md
+├── uniquefabricators.db       (created automatically on first run)
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── register.html
+│   ├── forgot_password.html
+│   ├── home.html
+│   ├── profile.html
+│   └── 404.html
+└── static/
+    ├── style.css
+    ├── script.js
+    └── images/
+        ├── logo.svg
+        └── factory-scene.svg

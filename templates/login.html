@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Sign In | {{ company.COMPANY_NAME }}{% endblock %}
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-visual">
+    <div class="visual-overlay"></div>
+    <div class="visual-content">
+      <a class="brand brand-light" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Unique Fabricators logo">
+        <span>UNIQUE <b>FABRICATORS</b></span>
+      </a>
+      <div class="visual-copy">
+        <span class="eyebrow">BUILT ON QUALITY. BUILT TO LAST.</span>
+        <h1>Engineering strength.<br><em>Building trust.</em></h1>
+        <p>Welcome to the official employee portal of Unique Fabricators.</p>
+      </div>
+      <div class="visual-foot">© {{ company.COMPANY_NAME }} · All rights reserved</div>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="mobile-brand brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="">
+        <span>UNIQUE <b>FABRICATORS</b></span>
+      </div>
+      <div class="form-heading">
+        <span class="eyebrow blue">EMPLOYEE PORTAL</span>
+        <h2>Welcome back</h2>
+        <p>Enter your details to access your account.</p>
+      </div>
+      <form method="POST" action="{{ url_for('login') }}" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required value="{{ request.form.get('email','') }}">
+        <div class="label-line"><label for="password">Password</label><a href="{{ url_for('forgot_password') }}">Forgot password?</a></div>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
+        </div>
+        <label class="check-row"><input type="checkbox" name="remember"><span>Remember me for 7 days</span></label>
+        <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="form-bottom">New to the portal? <a href="{{ url_for('register') }}">Create an account</a></p>
+      <div class="secure-note"><span class="lock-mark">◆</span> Secure access · Protected company portal</div>
+    </div>
+  </section>
+</main>
+{% endblock %}

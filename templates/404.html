@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | {{ company.COMPANY_NAME }}{% endblock %}
+{% block content %}
+<main class="simple-page"><a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt=""><span>UNIQUE <b>FABRICATORS</b></span></a><section class="simple-card"><span class="eyebrow blue">ERROR 404</span><h1>Page not found</h1><p>The page you are looking for may have moved or is unavailable.</p><a class="btn btn-primary btn-full" href="{{ url_for('index') }}">Return to portal</a></section></main>
+{% endblock %}
